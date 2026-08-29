@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens.
+ *
+ * Two layers on purpose. The raw values live in `:root` and are the only place
+ * a colour is written down; the `@theme inline` block turns each one into a
+ * Tailwind utility (`bg-surface`, `text-ink-muted`). Dark mode then redefines
+ * the raw values only, and every utility follows without a `dark:` variant on
+ * each element.
+ */
+
+/*
+ * Palette: warm paper and one orange.
+ *
+ * Hexes come from the project palette Affan carries between apps (cream page,
+ * white card, #e8e2d8 rules, #f97316 accent). Only these two blocks name a
+ * colour; every utility below reads them, so a re-theme is one edit.
+ *
+ * Two contrast notes, both from UI-UX §8:
+ *   - `--accent` at #f97316 is 2.8:1 on white, under the 4.5:1 floor for text.
+ *     It is used for fills, bars and borders only. Text that needs the accent
+ *     takes `--accent-text`, the same hue walked dark enough to pass.
+ *   - `--ink-inverse` is the colour that sits ON an accent fill. White on
+ *     orange is 2.8:1; near-black is 9.6:1. It is only ever used there.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces, from the page backwards to the raised card. */
+  --page: #faf8f5;
+  --surface: #ffffff;
+  --surface-sunken: #f3f0ea;
+  --line: #e8e2d8;
+  --line-strong: #d5cbba;
+
+  /* Text. */
+  --ink: #2d2416;
+  --ink-muted: #6f6455;
+  --ink-faint: #7d7264;
+  --ink-inverse: #16120c;
+
+  /* One accent, used for the primary action and nothing else. */
+  --accent: #f97316;
+  --accent-hover: #c2500f;
+  --accent-soft: #fff0e6;
+  --accent-text: #96410a;
+
+  /* Outcome tones in the life log. */
+  --positive: #15803d;
+  --positive-soft: #dcfce7;
+  --negative: #b42318;
+  --negative-soft: #fdeceb;
+
+  /* One hue per stat, held apart in lightness as well as hue so the bars stay
+     distinguishable without relying on colour alone. */
+  --stat-health: #d1495b;
+  --stat-happiness: #e0a415;
+  --stat-smarts: #3b6ea8;
+  --stat-looks: #b4568f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0f0e0d;
+    --surface: #1c1917;
+    --surface-sunken: #2a2520;
+    --line: #2f2a24;
+    --line-strong: #443c33;
+
+    --ink: #e8ddd0;
+    --ink-muted: #b0a090;
+    --ink-faint: #9c8f80;
+    --ink-inverse: #16120c;
+
+    --accent: #f97316;
+    --accent-hover: #fb9a52;
+    --accent-soft: #2a1a0a;
+    --accent-text: #fb9a52;
+
+    --positive: #6ee7a0;
+    --positive-soft: #10291a;
+    --negative: #fca5a5;
+    --negative-soft: #3a1414;
+
+    --stat-health: #e8697a;
+    --stat-happiness: #f2c14e;
+    --stat-smarts: #7aa8de;
+    --stat-looks: #d987b8;
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-ink-inverse: var(--ink-inverse);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+
+  --color-positive: var(--positive);
+  --color-positive-soft: var(--positive-soft);
+  --color-negative: var(--negative);
+  --color-negative-soft: var(--negative-soft);
+
+  --color-stat-health: var(--stat-health);
+  --color-stat-happiness: var(--stat-happiness);
+  --color-stat-smarts: var(--stat-smarts);
+  --color-stat-looks: var(--stat-looks);
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+}
+
+body {
+  background-color: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A focus ring that is visible on every surface, including the accent button. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/*
+ * Honour the system setting rather than overriding it. Motion is removed, not
+ * merely shortened, and animations run once so nothing is left mid-transition.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
